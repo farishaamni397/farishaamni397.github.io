@@ -27,11 +27,12 @@
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.14), transparent 38%),
-        radial-gradient(circle at 85% 18%, rgba(129, 140, 248, 0.12), transparent 40%),
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.15), transparent 38%),
+        radial-gradient(circle at 85% 18%, rgba(129, 140, 248, 0.13), transparent 40%),
         var(--bg);
       color: var(--text);
       line-height: 1.65;
+      overflow-x: hidden;
     }
 
     .progress-track {
@@ -47,7 +48,7 @@
       height: 100%;
       width: 0%;
       background: linear-gradient(90deg, var(--accent), var(--indigo));
-      transition: width 0.12s linear;
+      transition: width 0.1s linear;
     }
 
     /* Header */
@@ -87,7 +88,13 @@
       height: 9px;
       border-radius: 50%;
       background: var(--emerald);
-      box-shadow: 0 0 8px var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      animation: pulseDot 2.2s infinite ease-in-out;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.28); opacity: 0.7; }
     }
 
     .top-nav {
@@ -116,16 +123,28 @@
       padding: 2rem 1.25rem 3.5rem;
     }
 
+    /* Reveal motion */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     /* Hero + About Me */
     .hero {
       display: grid;
       grid-template-columns: 1.45fr 0.85fr;
       gap: 1.35rem;
-      background: linear-gradient(135deg, rgba(19, 32, 56, 0.9), rgba(13, 21, 38, 0.95));
+      background: linear-gradient(135deg, rgba(19, 32, 56, 0.92), rgba(13, 21, 38, 0.96));
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 2rem;
       margin-bottom: 1.4rem;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
     }
 
     @media (max-width: 880px) {
@@ -133,7 +152,7 @@
     }
 
     h1 {
-      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-size: clamp(1.45rem, 2.9vw, 2.15rem);
       line-height: 1.2;
       font-weight: 800;
       letter-spacing: 0.02em;
@@ -142,7 +161,7 @@
     }
 
     .about-box {
-      background: rgba(6, 11, 22, 0.55);
+      background: rgba(6, 11, 22, 0.58);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 1.1rem 1.2rem;
@@ -179,18 +198,19 @@
       text-decoration: none;
       border: 1px solid transparent;
       cursor: pointer;
-      transition: 0.2s;
+      transition: transform 0.18s ease, background 0.2s ease, filter 0.2s ease;
     }
 
+    .btn:active { transform: scale(0.97); }
     .btn-primary { background: var(--accent); color: #05111f; }
-    .btn-primary:hover { filter: brightness(1.07); }
+    .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
 
     .btn-ghost {
       background: var(--surface-2);
       color: var(--text);
       border-color: var(--border);
     }
-    .btn-ghost:hover { background: var(--surface-3); }
+    .btn-ghost:hover { background: var(--surface-3); transform: translateY(-1px); }
 
     .hero-card {
       background: rgba(6, 11, 22, 0.65);
@@ -216,12 +236,18 @@
       border-radius: 11px;
       background: var(--surface-2);
       border: 1px solid var(--border);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .spec-item:hover {
+      transform: translateX(3px);
+      border-color: rgba(56, 189, 248, 0.4);
     }
 
     .spec-label { font-size: 0.74rem; color: var(--muted); }
     .spec-val { font-size: 0.9rem; font-weight: 600; color: var(--text); }
 
-    /* Navigation Pill Bar (Style from second image) */
+    /* Navigation Pill Bar */
     .nav-pills-wrap {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -245,7 +271,7 @@
       border-radius: 999px;
       font-size: 0.86rem;
       font-weight: 600;
-      transition: 0.2s;
+      transition: transform 0.18s ease, background 0.2s ease, color 0.2s ease;
       cursor: pointer;
     }
 
@@ -254,6 +280,7 @@
       background: #2563eb;
       color: #ffffff;
       border-color: #3b82f6;
+      transform: translateY(-1px);
     }
 
     /* Sections */
@@ -284,7 +311,7 @@
       color: var(--indigo);
     }
 
-    h2 { font-size: 1.26rem; }
+    h2 { font-size: 1.28rem; }
     h3 { font-size: 1.02rem; color: var(--accent); margin-bottom: 0.45rem; }
     p { color: #e2e8f0; margin-bottom: 0.75rem; font-size: 0.94rem; }
 
@@ -299,12 +326,13 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 1rem;
-      transition: transform 0.18s, border-color 0.18s;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
     .box:hover {
-      transform: translateY(-2px);
-      border-color: rgba(56, 189, 248, 0.35);
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.38);
+      box-shadow: 0 10px 24px rgba(2, 6, 23, 0.35);
     }
 
     .box ul { padding-left: 1.1rem; color: #cbd5e1; font-size: 0.88rem; }
@@ -336,8 +364,13 @@
       border-color: var(--accent);
     }
 
-    .tab-panel { display: none; }
+    .tab-panel { display: none; animation: fadeIn 0.28s ease; }
     .tab-panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
     .detail-box {
       background: var(--surface-2);
@@ -369,6 +402,7 @@
       margin-bottom: 0.25rem;
     }
 
+    /* Accordion */
     .acc-item {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -396,6 +430,7 @@
       color: var(--accent);
       font-size: 1.2rem;
       font-weight: 700;
+      transition: transform 0.2s ease;
     }
 
     .acc-body {
@@ -404,9 +439,74 @@
       border-top: 1px solid var(--border);
     }
 
-    .acc-item.open .acc-body { display: block; padding-top: 0.85rem; }
+    .acc-item.open .acc-body { display: block; padding-top: 0.85rem; animation: fadeIn 0.22s ease; }
 
-    .table-wrap { overflow-x: auto; }
+    /* Skills Assessment Two-Column Layout + Animated Bars */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 1.1rem;
+      margin-bottom: 1.1rem;
+    }
+
+    @media (max-width: 860px) {
+      .skills-grid { grid-template-columns: 1fr; }
+    }
+
+    .skill-panel {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.2rem;
+    }
+
+    .skill-row { margin-bottom: 0.95rem; }
+    .skill-row:last-child { margin-bottom: 0; }
+
+    .skill-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .skill-pct { color: var(--accent); font-variant-numeric: tabular-nums; }
+
+    .bar-bg {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--indigo));
+      transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .soft-list {
+      padding-left: 1.15rem;
+      color: #cbd5e1;
+      font-size: 0.89rem;
+      margin-bottom: 0.9rem;
+    }
+    .soft-list li { margin-bottom: 0.5rem; }
+
+    .gap-box {
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    .table-wrap { overflow-x: auto; margin-top: 0.8rem; }
     table {
       width: 100%;
       border-collapse: collapse;
@@ -447,6 +547,91 @@
       border: 1px solid rgba(52, 211, 153, 0.35);
     }
 
+    /* Timeline Roadmap (Career Development Plan) */
+    .timeline-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem 1.35rem;
+    }
+
+    .timeline-list {
+      position: relative;
+      padding-left: 1.5rem;
+      border-left: 2px solid rgba(56, 189, 248, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .milestone {
+      position: relative;
+      transition: transform 0.2s ease;
+    }
+
+    .milestone:hover { transform: translateX(4px); }
+
+    .milestone::before {
+      content: "";
+      position: absolute;
+      left: calc(-1.5rem - 6px);
+      top: 0.32rem;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.75);
+    }
+
+    .milestone-horizon {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.15rem;
+    }
+
+    .milestone-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+    }
+
+    .milestone p {
+      margin-bottom: 0;
+      color: #cbd5e1;
+      font-size: 0.9rem;
+    }
+
+    /* Reflection Q&A Blocks */
+    .qa-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.2rem 1.3rem;
+    }
+
+    .qa-item {
+      padding: 0.95rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .qa-item:first-child { padding-top: 0; }
+    .qa-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .qa-q {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--accent-2);
+      margin-bottom: 0.4rem;
+    }
+
+    .qa-a {
+      color: #e2e8f0;
+      font-size: 0.92rem;
+      margin-bottom: 0;
+    }
+
     .callout {
       background: rgba(129, 140, 248, 0.09);
       border: 1px solid rgba(129, 140, 248, 0.25);
@@ -457,6 +642,7 @@
       margin-top: 0.85rem;
     }
 
+    /* Footer */
     footer {
       border-top: 1px solid var(--border);
       background: var(--surface);
@@ -510,7 +696,7 @@
 
   <main class="container" id="top">
     <!-- Homepage Hero + About Me -->
-    <div class="hero">
+    <div class="hero reveal">
       <div>
         <h1>AINUR FARISHA AMNI BINTI MOHD KHAIRUL IZANI</h1>
 
@@ -554,7 +740,7 @@
     </div>
 
     <!-- Navigation Pills -->
-    <div class="nav-pills-wrap" aria-label="Portfolio Sections">
+    <div class="nav-pills-wrap reveal" aria-label="Portfolio Sections">
       <a class="nav-pill active" href="#career-exploration">Career Exploration</a>
       <a class="nav-pill" href="#skills-assessment">Skills Assessment</a>
       <a class="nav-pill" href="#development-plan">Development Plan</a>
@@ -562,8 +748,8 @@
       <a class="nav-pill" href="#personal-reflection">Personal Reflection</a>
     </div>
 
-    <!-- 1. Career Exploration (Includes Background, 3 Careers, Selected Role & Relevance to Network Security, Future Trends) -->
-    <section id="career-exploration">
+    <!-- 1. Career Exploration -->
+    <section id="career-exploration" class="reveal">
       <div class="sec-head">
         <div>
           <div class="sec-kicker">Section 01</div>
@@ -632,7 +818,7 @@
           </div>
           <div class="meta-cell">
             <strong>Industries &amp; Progression</strong>
-            Web platforms, e-commerce, banking, education, agencies &rarr; Senior Web Security Specialist &rarr; AppSec Engineer / Consultant.
+            Web platforms, e-commerce, banking, education, agencies &rarr; Senior Web Security Specialist &rarr; AppSec Consultant / Engineer.
           </div>
         </div>
       </div>
@@ -685,17 +871,66 @@
       </div>
     </section>
 
-    <!-- 2. Skills Assessment (Transferable Skills & Competency Gaps) -->
-    <section id="skills-assessment">
+    <!-- 2. Skills Assessment -->
+    <section id="skills-assessment" class="reveal">
       <div class="sec-head">
         <div>
           <div class="sec-kicker">Section 02</div>
-          <h2>Skills Assessment (Transferable Skills &amp; Competency Gaps)</h2>
+          <h2>Personal Skills Assessment</h2>
         </div>
         <div class="tab-bar" style="margin-bottom:0;">
           <button class="tab-btn active" data-filter="all">All</button>
           <button class="tab-btn" data-filter="moderate">Moderate Gap</button>
           <button class="tab-btn" data-filter="minor">Minor Gap</button>
+        </div>
+      </div>
+
+      <div class="skills-grid" id="skillsBars">
+        <div class="skill-panel">
+          <h3>Current Technical Skills</h3>
+
+          <div class="skill-row">
+            <div class="skill-meta">
+              <span>Software &amp; Application Development</span>
+              <span class="skill-pct">80%</span>
+            </div>
+            <div class="bar-bg"><div class="bar-fill" data-width="80%"></div></div>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-meta">
+              <span>Database &amp; Data Modeling</span>
+              <span class="skill-pct">78%</span>
+            </div>
+            <div class="bar-bg"><div class="bar-fill" data-width="78%"></div></div>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-meta">
+              <span>Networking &amp; Secure Communication</span>
+              <span class="skill-pct">68%</span>
+            </div>
+            <div class="bar-bg"><div class="bar-fill" data-width="68%"></div></div>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-meta">
+              <span>Secure Coding &amp; API Protection</span>
+              <span class="skill-pct">65%</span>
+            </div>
+            <div class="bar-bg"><div class="bar-fill" data-width="65%"></div></div>
+          </div>
+        </div>
+
+        <div class="skill-panel">
+          <h3>Soft Skills &amp; Gap Analysis</h3>
+          <ul class="soft-list">
+            <li><strong>Teamwork &amp; Coordination:</strong> Collaborating effectively in group software and security deliverables, managing tasks, and aligning milestones.</li>
+            <li><strong>Problem Solving &amp; Analytical Thinking:</strong> Breaking down system issues, debugging logic, and evaluating technical trade-offs.</li>
+          </ul>
+          <div class="gap-box">
+            <strong>Industry Gap:</strong> While my application development, database, and teamwork skills provide a solid base, industry standards for a <strong>Secure Software Developer</strong> require stronger, consistent hands-on habits in secure coding guidelines (such as OWASP Top 10), API/auth protection, and secure network communication.
+          </div>
         </div>
       </div>
 
@@ -752,56 +987,51 @@
     </section>
 
     <!-- 3. Development Plan -->
-    <section id="development-plan">
+    <section id="development-plan" class="reveal">
       <div class="sec-head">
         <div>
           <div class="sec-kicker">Section 03</div>
-          <h2>Personal Career Development Plan</h2>
+          <h2>Career Development Plan</h2>
         </div>
       </div>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Goal</th>
-              <th>Action</th>
-              <th>Expected Evidence</th>
-              <th>Timeline</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Secure Coding &amp; API Security</td>
-              <td>Study secure coding principles (such as OWASP Top 10) and apply safe auth, input validation, and API protection in a practical project</td>
-              <td>Updated code/repository &amp; security review notes</td>
-              <td>2&ndash;3 months</td>
-            </tr>
-            <tr>
-              <td>Network &amp; Data Security</td>
-              <td>Complete relevant security modules/courses and practice TLS/HTTPS, data protection, and access control concepts</td>
-              <td>Course certificate / structured study summary</td>
-              <td>3 months</td>
-            </tr>
-            <tr>
-              <td>Security-Focused Portfolio</td>
-              <td>Document security controls implemented in projects and share clear technical write-ups</td>
-              <td>Project case notes &amp; portfolio showcase</td>
-              <td>3&ndash;4 months</td>
-            </tr>
-            <tr>
-              <td>Industry &amp; Career Readiness</td>
-              <td>Review real job descriptions, join tech/security sessions, and keep LinkedIn and portfolio current</td>
-              <td>Updated LinkedIn profile &amp; role notes</td>
-              <td>4&ndash;6 months</td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="timeline-card">
+        <div class="timeline-list">
+          <div class="milestone">
+            <div class="milestone-horizon">Short-Term: Next 6 Months</div>
+            <div class="milestone-title">Secure Coding, Network Basics &amp; Practical Application</div>
+            <p>
+              Study core secure coding guidelines (such as OWASP Top 10), practice safe authentication, input validation,
+              and API protection in projects, and strengthen understanding of TLS/HTTPS and data protection.
+              <em>Expected Evidence:</em> Updated code/repository, security review notes, and learning certificates.
+            </p>
+          </div>
+
+          <div class="milestone">
+            <div class="milestone-horizon">Mid-Term: 1&ndash;2 Years</div>
+            <div class="milestone-title">Junior Software / Secure Developer &amp; Foundational Credentials</div>
+            <p>
+              Gain hands-on industry or junior developer experience building reliable, security-aware applications,
+              while working toward foundational security knowledge or certifications aligned with secure software
+              engineering. <em>Expected Evidence:</em> Practical project portfolio, role experience, and relevant credentials.
+            </p>
+          </div>
+
+          <div class="milestone">
+            <div class="milestone-horizon">Long-Term: 3&ndash;5 Years</div>
+            <div class="milestone-title">Specialization in Application &amp; Network-Aware Security</div>
+            <p>
+              Grow into a senior secure software developer or application security specialist role, helping teams design
+              resilient cloud/API architectures, threat-aware workflows, and strong data protection practices.
+              <em>Expected Evidence:</em> Security-hardened systems, architecture reviews, and career progression.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- 4. Evidence of Learning (Supporting Evidence & References) -->
-    <section id="evidence-learning">
+    <!-- 4. Evidence of Learning -->
+    <section id="evidence-learning" class="reveal">
       <div class="sec-head">
         <div>
           <div class="sec-kicker">Section 04</div>
@@ -835,7 +1065,7 @@
     </section>
 
     <!-- 5. Personal Reflection -->
-    <section id="personal-reflection">
+    <section id="personal-reflection" class="reveal">
       <div class="sec-head">
         <div>
           <div class="sec-kicker">Section 05</div>
@@ -843,20 +1073,50 @@
         </div>
       </div>
 
-      <p>
-        Exploring the <strong>Secure Software Developer</strong> role showed me that security belongs at the center of
-        software engineering&mdash;protecting authentication, APIs, databases, and network traffic from the start&mdash;rather
-        than being added only at the end. My perspective on <strong>network security</strong> also broadened from viewing
-        it solely as standalone network defense to seeing how connected applications depend on safe data transmission
-        and access protection across networks.
-      </p>
-      <p>
-        My background in software development, databases, system structuring, problem-solving, and teamwork gives me a
-        practical foundation to build upon. My key competency gap is turning security awareness into consistent
-        hands-on practice&mdash;especially secure coding, API/auth protection, and secure network communication. The
-        first step I am committing to is studying core application and network security practices (such as OWASP Top 10
-        and TLS/auth fundamentals) and auditing a project against them.
-      </p>
+      <div class="qa-card">
+        <div class="qa-item">
+          <div class="qa-q">What did exploring the Secure Software Developer career teach me about my career direction?</div>
+          <p class="qa-a">
+            It showed me that security belongs at the center of software development&mdash;protecting authentication, APIs,
+            databases, and application logic from the start rather than treating security as an afterthought. It gives
+            me a clear direction that fits my software development background while growing into a specialized area.
+          </p>
+        </div>
+
+        <div class="qa-item">
+          <div class="qa-q">How has my understanding of network security changed through this exploration?</div>
+          <p class="qa-a">
+            My understanding expanded from viewing network security mainly as standalone network/infrastructure defense to
+            seeing how connected software depends on safe data transmission, API protection, and access control across
+            networks.
+          </p>
+        </div>
+
+        <div class="qa-item">
+          <div class="qa-q">How do my existing strengths support this career pathway?</div>
+          <p class="qa-a">
+            My experience in software development, database-backed systems, structured problem-solving, and teamwork
+            gives me a practical foundation for writing maintainable code and collaborating with teammates on features
+            and fixes.
+          </p>
+        </div>
+
+        <div class="qa-item">
+          <div class="qa-q">What are my most important competency gaps and growth areas?</div>
+          <p class="qa-a">
+            My main gap is turning security principles into consistent hands-on habits&mdash;especially applying secure
+            coding checklists, protecting APIs and authentication, and strengthening network communication security.
+          </p>
+        </div>
+
+        <div class="qa-item">
+          <div class="qa-q">What is the first concrete action I am committed to taking next?</div>
+          <p class="qa-a">
+            I am committed to studying core secure coding and network security fundamentals (such as OWASP Top 10 and
+            TLS/authentication practices) and auditing a project to identify and improve potential vulnerabilities.
+          </p>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -874,6 +1134,7 @@
   </footer>
 
   <script>
+    // Scroll progress bar
     const progressFill = document.getElementById('progressFill');
     window.addEventListener('scroll', () => {
       const h = document.documentElement;
@@ -881,6 +1142,24 @@
       progressFill.style.width = `${Math.min(100, Math.max(0, scrolled * 100))}%`;
     });
 
+    // Scroll reveal + skill progress bar animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          if (entry.target.id === 'skills-assessment') {
+            entry.target.querySelectorAll('.bar-fill').forEach(bar => {
+              bar.style.width = bar.dataset.width;
+            });
+          }
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Career exploration tabs
     document.querySelectorAll('.tab-btn[data-tab]').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.tab-btn[data-tab]').forEach(b => b.classList.remove('active'));
@@ -890,6 +1169,7 @@
       });
     });
 
+    // Accordion
     document.querySelectorAll('.acc-trigger').forEach(trigger => {
       trigger.addEventListener('click', () => {
         const item = trigger.parentElement;
@@ -899,6 +1179,7 @@
       });
     });
 
+    // Skills table filter
     document.querySelectorAll('.tab-btn[data-filter]').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.tab-btn[data-filter]').forEach(b => b.classList.remove('active'));
@@ -910,6 +1191,7 @@
       });
     });
 
+    // Active nav pill
     document.querySelectorAll('.nav-pill').forEach(pill => {
       pill.addEventListener('click', () => {
         document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('active'));
