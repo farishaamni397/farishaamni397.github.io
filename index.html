@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ainur Farisha Amni | Secure Software Developer E-Portfolio (CSA30203)</title>
+  <title>FARISHA PORTFOLIO | AINUR FARISHA AMNI BINTI MOHD KHAIRUL IZANI</title>
   <style>
     :root {
-      --bg: #070d19;
-      --surface: #0f172a;
-      --surface-2: #162238;
-      --surface-3: #1e2f4d;
+      --bg: #060b16;
+      --surface: #0d1526;
+      --surface-2: #132038;
+      --surface-3: #1a2c4c;
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.14);
+      --accent-2: #60a5fa;
       --indigo: #818cf8;
       --emerald: #34d399;
       --amber: #fbbf24;
@@ -27,14 +27,13 @@
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.12), transparent 36%),
-        radial-gradient(circle at 88% 15%, rgba(129, 140, 248, 0.12), transparent 38%),
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.14), transparent 38%),
+        radial-gradient(circle at 85% 18%, rgba(129, 140, 248, 0.12), transparent 40%),
         var(--bg);
       color: var(--text);
       line-height: 1.65;
     }
 
-    /* Reading Progress Bar */
     .progress-track {
       position: fixed;
       top: 0;
@@ -56,15 +55,15 @@
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(7, 13, 25, 0.86);
+      background: rgba(6, 11, 22, 0.88);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
 
     .header-inner {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 0.85rem 1.25rem;
+      padding: 0.9rem 1.25rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -73,99 +72,99 @@
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.55rem;
       text-decoration: none;
       color: var(--text);
-      font-weight: 700;
-      font-size: 0.98rem;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.05em;
     }
 
     .brand-dot {
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       background: var(--emerald);
-      box-shadow: 0 0 10px var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
     }
 
-    .brand code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.78rem;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 0.15rem 0.45rem;
-      border-radius: 6px;
-    }
-
-    nav {
+    .top-nav {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.35rem 0.75rem;
+      gap: 0.35rem 0.7rem;
       font-size: 0.84rem;
     }
 
-    nav a {
+    .top-nav a {
       color: var(--muted);
       text-decoration: none;
-      padding: 0.25rem 0.45rem;
+      padding: 0.25rem 0.5rem;
       border-radius: 8px;
       transition: 0.2s;
     }
 
-    nav a:hover {
+    .top-nav a:hover {
       color: var(--text);
       background: var(--surface-2);
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 2rem 1.25rem 3.5rem;
     }
 
-    /* Hero */
+    /* Hero + About Me */
     .hero {
       display: grid;
       grid-template-columns: 1.45fr 0.85fr;
-      gap: 1.25rem;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.1));
+      gap: 1.35rem;
+      background: linear-gradient(135deg, rgba(19, 32, 56, 0.9), rgba(13, 21, 38, 0.95));
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 2rem;
-      margin-bottom: 2rem;
+      margin-bottom: 1.4rem;
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 880px) {
       .hero { grid-template-columns: 1fr; padding: 1.4rem; }
     }
 
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      padding: 0.28rem 0.75rem;
-      border-radius: 999px;
-      margin-bottom: 0.85rem;
-    }
-
     h1 {
-      font-size: clamp(1.6rem, 3.2vw, 2.35rem);
-      line-height: 1.18;
-      margin-bottom: 0.75rem;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.9rem;
+      color: var(--text);
     }
 
-    .hero-desc {
-      color: #cbd5e1;
-      font-size: 0.96rem;
+    .about-box {
+      background: rgba(6, 11, 22, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.1rem 1.2rem;
       margin-bottom: 1.25rem;
     }
+
+    .about-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .about-box p {
+      color: #cbd5e1;
+      font-size: 0.93rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .about-box p:last-child { margin-bottom: 0; }
 
     .btn-row { display: flex; flex-wrap: wrap; gap: 0.65rem; }
 
@@ -194,10 +193,10 @@
     .btn-ghost:hover { background: var(--surface-3); }
 
     .hero-card {
-      background: rgba(15, 23, 42, 0.78);
+      background: rgba(6, 11, 22, 0.65);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.2rem;
+      border-radius: 16px;
+      padding: 1.25rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -205,24 +204,59 @@
     }
 
     .hero-card-title {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.07em;
       color: var(--muted);
       font-weight: 700;
     }
 
     .spec-item {
-      padding: 0.65rem 0.75rem;
-      border-radius: 10px;
+      padding: 0.7rem 0.8rem;
+      border-radius: 11px;
       background: var(--surface-2);
       border: 1px solid var(--border);
     }
 
-    .spec-label { font-size: 0.75rem; color: var(--muted); }
+    .spec-label { font-size: 0.74rem; color: var(--muted); }
     .spec-val { font-size: 0.9rem; font-weight: 600; color: var(--text); }
 
-    /* Section Boxes */
+    /* Navigation Pill Bar (Style from second image) */
+    .nav-pills-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.6rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      background: var(--surface-2);
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+      padding: 0.52rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .nav-pill:hover,
+    .nav-pill.active {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #3b82f6;
+    }
+
+    /* Sections */
     section {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -250,14 +284,13 @@
       color: var(--indigo);
     }
 
-    h2 { font-size: 1.28rem; }
+    h2 { font-size: 1.26rem; }
     h3 { font-size: 1.02rem; color: var(--accent); margin-bottom: 0.45rem; }
     p { color: #e2e8f0; margin-bottom: 0.75rem; font-size: 0.94rem; }
 
-    /* Box Grid */
     .box-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
       gap: 0.9rem;
     }
 
@@ -277,7 +310,6 @@
     .box ul { padding-left: 1.1rem; color: #cbd5e1; font-size: 0.88rem; }
     .box li { margin-bottom: 0.3rem; }
 
-    /* Interactive Tabs */
     .tab-bar {
       display: flex;
       flex-wrap: wrap;
@@ -289,9 +321,9 @@
       background: var(--surface-2);
       color: var(--muted);
       border: 1px solid var(--border);
-      padding: 0.5rem 0.9rem;
+      padding: 0.48rem 0.88rem;
       border-radius: 10px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
       transition: 0.2s;
@@ -337,7 +369,6 @@
       margin-bottom: 0.25rem;
     }
 
-    /* Accordion */
     .acc-item {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -375,7 +406,6 @@
 
     .acc-item.open .acc-body { display: block; padding-top: 0.85rem; }
 
-    /* Table & Filter */
     .table-wrap { overflow-x: auto; }
     table {
       width: 100%;
@@ -427,7 +457,6 @@
       margin-top: 0.85rem;
     }
 
-    /* Footer */
     footer {
       border-top: 1px solid var(--border);
       background: var(--surface);
@@ -436,7 +465,7 @@
     }
 
     .footer-inner {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -467,257 +496,201 @@
     <div class="header-inner">
       <a class="brand" href="#top">
         <span class="brand-dot"></span>
-        <span>Farisha Amni</span>
-        <code>CSA30203</code>
+        <span>FARISHA PORTFOLIO</span>
       </a>
-      <nav aria-label="Primary Navigation">
-        <a href="#a">A. Background</a>
-        <a href="#b">B. Exploration</a>
-        <a href="#c">C. Selected Role</a>
-        <a href="#d">D. Future Trends</a>
-        <a href="#e">E. Skills &amp; Gaps</a>
-        <a href="#f">F. Dev Plan</a>
-        <a href="#g">G. Reflection</a>
-        <a href="#h">H. Evidence</a>
+      <nav class="top-nav" aria-label="Section Quick Links">
+        <a href="#career-exploration">Career Exploration</a>
+        <a href="#skills-assessment">Skills Assessment</a>
+        <a href="#development-plan">Development Plan</a>
+        <a href="#evidence-learning">Evidence of Learning</a>
+        <a href="#personal-reflection">Personal Reflection</a>
       </nav>
     </div>
   </header>
 
   <main class="container" id="top">
-    <!-- Hero -->
+    <!-- Homepage Hero + About Me -->
     <div class="hero">
       <div>
-        <div class="pill">Individual E-Portfolio &bull; Special Topics in Computer Network Security</div>
-        <h1>Secure Software Developer Pathway</h1>
-        <p class="hero-desc">
-          Prepared by <strong>Ainur Farisha Amni binti Mohd Khairul Izani</strong>, computing and software
-          development student at Universiti Sultan Zainal Abidin (UniSZA). This portfolio explores how secure
-          application engineering protects data, APIs, and network communications.
-        </p>
+        <h1>AINUR FARISHA AMNI BINTI MOHD KHAIRUL IZANI</h1>
+
+        <div class="about-box">
+          <div class="about-label">About Me</div>
+          <p>
+            I am a <strong>Bachelor of Science Computer Software Development</strong> student at Universiti Sultan
+            Zainal Abidin (UniSZA) with an interest in software engineering, database-driven systems, system design,
+            and applying security principles in connected applications.
+          </p>
+          <p>
+            Through my coursework and projects, I have gained practical experience building applications, working with
+            databases, modeling systems, and collaborating in teams. My chosen career focus is becoming a
+            <strong>Secure Software Developer</strong> who builds reliable software while protecting data, APIs, and
+            network communications.
+          </p>
+        </div>
+
         <div class="btn-row">
-          <a class="btn btn-primary" href="#c">Why Secure Software Developer</a>
-          <a class="btn btn-ghost" href="#e">Skills &amp; Competency Gaps</a>
-          <a class="btn btn-ghost" href="#h">Evidence &amp; References</a>
+          <a class="btn btn-primary" href="#career-exploration">Explore Career Path</a>
+          <a class="btn btn-ghost" href="#skills-assessment">Skills &amp; Gaps</a>
+          <a class="btn btn-ghost" href="#evidence-learning">Evidence of Learning</a>
         </div>
       </div>
 
       <aside class="hero-card">
-        <div class="hero-card-title">Portfolio Snapshot</div>
+        <div class="hero-card-title">Student &amp; Career Profile</div>
         <div class="spec-item">
-          <div class="spec-label">Course</div>
-          <div class="spec-val">CSA30203 &mdash; Computer Network Security</div>
+          <div class="spec-label">Programme</div>
+          <div class="spec-val">Bachelor of Science Computer Software Development</div>
         </div>
         <div class="spec-item">
-          <div class="spec-label">Target Role</div>
+          <div class="spec-label">Target Career Role</div>
           <div class="spec-val">Secure Software Developer</div>
         </div>
         <div class="spec-item">
-          <div class="spec-label">Institution</div>
-          <div class="spec-val">Universiti Sultan Zainal Abidin (UniSZA)</div>
+          <div class="spec-label">Course &amp; University</div>
+          <div class="spec-val">CSA30203 &bull; UniSZA</div>
         </div>
       </aside>
     </div>
 
-    <!-- a) My Academic Background, Interests and Career Direction -->
-    <section id="a">
-      <div class="sec-head">
-        <div>
-          <div class="sec-kicker">Section A</div>
-          <h2>My Academic Background, Interests and Career Direction</h2>
-        </div>
-      </div>
-      <p>
-        As a computing and software development student at UniSZA, my coursework and practical projects have built
-        experience across application development, databases, system modeling, and collaborative software workflows.
-      </p>
-      <div class="box-grid">
-        <div class="box">
-          <h3>Interests &amp; Work Style</h3>
-          <ul>
-            <li>Building functional software &amp; database-driven applications</li>
-            <li>Structuring clear workflows and solving technical issues</li>
-            <li>Collaborating in team projects and delivering practical features</li>
-          </ul>
-        </div>
-        <div class="box">
-          <h3>Technical Foundation</h3>
-          <ul>
-            <li>Software, web &amp; mobile application development</li>
-            <li>Relational &amp; cloud databases and basic data modeling</li>
-            <li>Git version control, UI/system design &amp; basic networking</li>
-          </ul>
-        </div>
-        <div class="box">
-          <h3>Personal Strengths &amp; Direction</h3>
-          <ul>
-            <li>Problem-solving, analytical thinking &amp; adaptability</li>
-            <li>Team coordination and clear task communication</li>
-            <li>Direction: <strong>Secure Software Developer</strong></li>
-          </ul>
-        </div>
-      </div>
-    </section>
+    <!-- Navigation Pills -->
+    <div class="nav-pills-wrap" aria-label="Portfolio Sections">
+      <a class="nav-pill active" href="#career-exploration">Career Exploration</a>
+      <a class="nav-pill" href="#skills-assessment">Skills Assessment</a>
+      <a class="nav-pill" href="#development-plan">Development Plan</a>
+      <a class="nav-pill" href="#evidence-learning">Evidence of Learning</a>
+      <a class="nav-pill" href="#personal-reflection">Personal Reflection</a>
+    </div>
 
-    <!-- b) Career Exploration -->
-    <section id="b">
+    <!-- 1. Career Exploration (Includes Background, 3 Careers, Selected Role & Relevance to Network Security, Future Trends) -->
+    <section id="career-exploration">
       <div class="sec-head">
         <div>
-          <div class="sec-kicker">Section B</div>
-          <h2>Career Exploration</h2>
+          <div class="sec-kicker">Section 01</div>
+          <h2>Career Exploration &amp; Network Security Relevance</h2>
         </div>
       </div>
-      <p>Click each role tab below to compare responsibilities, skills, qualifications, and career progression:</p>
+
+      <p>
+        As a Bachelor of Science Computer Software Development student at UniSZA, I enjoy turning requirements into
+        working systems, structuring clear workflows, and solving technical problems in teams. Below is my
+        exploration of three computing roles, why I selected <strong>Secure Software Developer</strong>, its link to
+        <strong>network security</strong>, and future trends (AI, Cloud Computing &amp; Zero Trust).
+      </p>
 
       <div class="tab-bar" role="tablist">
-        <button class="tab-btn active" data-tab="role-ssd">1. Secure Software Developer</button>
+        <button class="tab-btn active" data-tab="role-ssd">1. Secure Software Developer (Selected)</button>
         <button class="tab-btn" data-tab="role-web">2. Web Application Security Specialist</button>
         <button class="tab-btn" data-tab="role-db">3. Database Security Specialist</button>
       </div>
 
       <div class="tab-panel active detail-box" id="role-ssd">
-        <h3>Secure Software Developer</h3>
+        <h3>1. Secure Software Developer &mdash; Selected Career</h3>
+        <p>
+          <strong>Why Selected &amp; Relevance to Network Security:</strong> This role matches my software development
+          background while addressing real security risks in connected applications. Because modern software exchanges
+          data over networks, uses APIs, and connects to servers and databases, weak code or exposed endpoints can
+          create network security risks. Key focus areas include <strong>secure coding</strong>,
+          <strong>authentication</strong>, <strong>API security</strong>, <strong>data protection</strong>,
+          <strong>mitigating application vulnerabilities</strong>, and <strong>secure communication</strong> (such as
+          HTTPS/TLS).
+        </p>
         <div class="meta-grid">
           <div class="meta-cell">
             <strong>Core Responsibilities</strong>
-            Write secure code, protect authentication, APIs, and sensitive data, fix application vulnerabilities, and support safe network communication.
+            Write secure application code, protect auth/APIs and sensitive data, fix flaws early, and support safe network data exchange.
           </div>
           <div class="meta-cell">
-            <strong>Technical Skills</strong>
-            Programming languages, secure coding, authentication &amp; API basics, databases, TLS/HTTPS &amp; basic networking, Git.
+            <strong>Technical &amp; Personal Skills</strong>
+            Programming, secure coding, auth &amp; API basics, databases, TLS/HTTPS &amp; basic networking, Git; analytical thinking, problem-solving, teamwork.
           </div>
           <div class="meta-cell">
-            <strong>Personal Skills</strong>
-            Attention to detail, structured problem-solving, teamwork, and analytical review.
+            <strong>Qualifications &amp; Certifications</strong>
+            Bachelor's degree in Computer Science / Software Development / IT; secure software &amp; security training/certifications (e.g., CSSLP, OWASP-aligned courses).
           </div>
           <div class="meta-cell">
-            <strong>Qualifications, Certs &amp; Progression</strong>
-            Computing/IT degree; secure coding / security certifications (e.g., CSSLP, OWASP-focused training). Grows into Senior Secure Developer &rarr; Application Security Engineer / Architect.
+            <strong>Industries &amp; Progression</strong>
+            Fintech, software firms, e-commerce, healthcare, enterprise &rarr; Senior Secure Developer &rarr; Application Security Engineer / Architect.
           </div>
         </div>
       </div>
 
       <div class="tab-panel detail-box" id="role-web">
-        <h3>Web Application Security Specialist</h3>
+        <h3>2. Web Application Security Specialist</h3>
         <div class="meta-grid">
           <div class="meta-cell">
             <strong>Core Responsibilities</strong>
-            Assess web applications for vulnerabilities, check session/input/API handling, and help protect web traffic and user data.
+            Identify and help remediate web vulnerabilities, review session/input/API handling, and protect web traffic and user data.
           </div>
           <div class="meta-cell">
-            <strong>Technical Skills</strong>
-            Web stack (HTML/CSS/JS, backend/APIs), HTTP/HTTPS &amp; sessions, SQL/database basics, vulnerability testing tools.
+            <strong>Technical &amp; Personal Skills</strong>
+            Web technologies (HTML/CSS/JS, backend/APIs), HTTP/HTTPS &amp; sessions, database basics, web vulnerability assessment; critical analysis &amp; reporting.
           </div>
           <div class="meta-cell">
-            <strong>Personal Skills</strong>
-            Critical thinking, clear technical reporting, collaboration with developers, continuous learning.
+            <strong>Qualifications &amp; Certifications</strong>
+            Computing/IT/Security degree; certifications such as CompTIA Security+, CEH, or web security training.
           </div>
           <div class="meta-cell">
-            <strong>Qualifications, Certs &amp; Progression</strong>
-            IT/Web/Cybersecurity degree; certifications such as CompTIA Security+, CEH, or web security training. Grows into Senior Web Security Specialist &rarr; AppSec Consultant / Engineer.
+            <strong>Industries &amp; Progression</strong>
+            Web platforms, e-commerce, banking, education, agencies &rarr; Senior Web Security Specialist &rarr; AppSec Engineer / Consultant.
           </div>
         </div>
       </div>
 
       <div class="tab-panel detail-box" id="role-db">
-        <h3>Database Security Specialist</h3>
+        <h3>3. Database Security Specialist</h3>
         <div class="meta-grid">
           <div class="meta-cell">
             <strong>Core Responsibilities</strong>
-            Protect databases from unauthorized access or breaches, enforce least-privilege access, encryption, backups/audits, and secure DB links.
+            Protect databases from unauthorized access or breaches, enforce role/least-privilege access, encryption, backups/audits, and secure DB connections.
           </div>
           <div class="meta-cell">
-            <strong>Technical Skills</strong>
-            SQL &amp; relational/cloud databases, access control &amp; encryption basics, system/network basics, audit logging.
+            <strong>Technical &amp; Personal Skills</strong>
+            SQL &amp; relational/cloud databases, access control &amp; encryption basics, system/network basics, audit logging; integrity &amp; systematic discipline.
           </div>
           <div class="meta-cell">
-            <strong>Personal Skills</strong>
-            High integrity, systematic mindset, reliability, and cross-team coordination.
+            <strong>Qualifications &amp; Certifications</strong>
+            Computer Science/IT/IS degree; Security+ or database security certifications.
           </div>
           <div class="meta-cell">
-            <strong>Qualifications, Certs &amp; Progression</strong>
-            Computer Science/IT/IS degree; Security+ or database security certifications. Grows into Senior Data Security Engineer &rarr; Data Security Lead.
+            <strong>Industries &amp; Progression</strong>
+            Finance, healthcare, cloud, enterprise systems &rarr; Senior Data Security Engineer &rarr; Data Security Lead.
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 1.1rem;">
+        <h3>Future Prospects &amp; Emerging Developments</h3>
+        <div class="acc-item open">
+          <button class="acc-trigger" type="button">
+            <span>Artificial Intelligence (AI) &mdash; Career Impact &amp; Required Skills</span>
+            <span class="plus">&minus;</span>
+          </button>
+          <div class="acc-body">
+            <p><strong>Impact on Career:</strong> AI accelerates coding and vulnerability detection, while also enabling faster automated attacks&mdash;shifting developers toward careful security review and verification of AI-assisted code.</p>
+            <p><strong>Important Knowledge &amp; Skills:</strong> Reviewing AI-generated snippets for flaws, preventing sensitive data exposure in prompts/APIs, and testing application logic against automated threats.</p>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-trigger" type="button">
+            <span>Cloud Computing &amp; Zero Trust &mdash; Career Impact &amp; Required Skills</span>
+            <span class="plus">+</span>
+          </button>
+          <div class="acc-body">
+            <p><strong>Impact on Career:</strong> Cloud and distributed services remove a single fixed network perimeter, making Zero Trust (&ldquo;never trust, always verify&rdquo;) vital across identities, APIs, and services.</p>
+            <p><strong>Important Knowledge &amp; Skills:</strong> TLS/HTTPS and encrypted network communication, least-privilege access control, secure secrets/environment configuration, and minimizing attack surfaces.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- c) My Selected Career and Its Relevance to Network Security -->
-    <section id="c">
+    <!-- 2. Skills Assessment (Transferable Skills & Competency Gaps) -->
+    <section id="skills-assessment">
       <div class="sec-head">
         <div>
-          <div class="sec-kicker">Section C</div>
-          <h2>My Selected Career and Its Relevance to Network Security</h2>
-        </div>
-      </div>
-      <p>
-        I selected <strong>Secure Software Developer</strong> because it builds naturally on software development
-        while directly addressing security risks in connected systems. Because modern apps rely on networks, remote
-        servers, and APIs, weak code or exposed endpoints can create network-level security risks.
-      </p>
-      <div class="box-grid">
-        <div class="box">
-          <h3>Code &amp; Flaw Prevention</h3>
-          <ul>
-            <li><strong>Secure Coding:</strong> Input validation, safe logic, no hardcoded secrets</li>
-            <li><strong>Application Vulnerabilities:</strong> Mitigate common flaws (e.g., injection, misconfig) early</li>
-          </ul>
-        </div>
-        <div class="box">
-          <h3>Identity &amp; API Access</h3>
-          <ul>
-            <li><strong>Authentication:</strong> Safe login, token/session handling &amp; role checks</li>
-            <li><strong>API Security:</strong> Request validation, authorization &amp; safe data exposure</li>
-          </ul>
-        </div>
-        <div class="box">
-          <h3>Data &amp; Network Protection</h3>
-          <ul>
-            <li><strong>Data Protection:</strong> Safeguard sensitive records in transit &amp; at rest</li>
-            <li><strong>Secure Communication:</strong> Use encrypted channels (HTTPS/TLS) over networks</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- d) Future Prospects and Emerging Developments -->
-    <section id="d">
-      <div class="sec-head">
-        <div>
-          <div class="sec-kicker">Section D</div>
-          <h2>Future Prospects and Emerging Developments</h2>
-        </div>
-      </div>
-      <p>Click each emerging development to inspect its career impact and required competencies:</p>
-
-      <div class="acc-item open">
-        <button class="acc-trigger" type="button">
-          <span>1. Artificial Intelligence (AI)</span>
-          <span class="plus">&minus;</span>
-        </button>
-        <div class="acc-body">
-          <p><strong>Impact on Career:</strong> AI accelerates coding and security scanning, while also enabling faster automated attacks&mdash;making developer review and verification of AI-assisted code critical.</p>
-          <p><strong>Important Knowledge &amp; Skills:</strong> Reviewing AI-generated code for security flaws, preventing sensitive data leaks in prompts/APIs, and testing logic against automated threats.</p>
-        </div>
-      </div>
-
-      <div class="acc-item">
-        <button class="acc-trigger" type="button">
-          <span>2. Cloud Computing &amp; Zero Trust</span>
-          <span class="plus">+</span>
-        </button>
-        <div class="acc-body">
-          <p><strong>Impact on Career:</strong> Cloud and distributed architectures remove a single fixed network perimeter, making continuous verification (&ldquo;never trust, always verify&rdquo;) essential.</p>
-          <p><strong>Important Knowledge &amp; Skills:</strong> TLS/HTTPS and encrypted network paths, least-privilege access control, secure environment/secrets handling, and reducing attack surfaces.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- e) My Transferable Skills and Competency Gaps -->
-    <section id="e">
-      <div class="sec-head">
-        <div>
-          <div class="sec-kicker">Section E</div>
-          <h2>My Transferable Skills and Competency Gaps</h2>
+          <div class="sec-kicker">Section 02</div>
+          <h2>Skills Assessment (Transferable Skills &amp; Competency Gaps)</h2>
         </div>
         <div class="tab-bar" style="margin-bottom:0;">
           <button class="tab-btn active" data-filter="all">All</button>
@@ -739,53 +712,54 @@
           </thead>
           <tbody>
             <tr data-gap="moderate">
-              <td>Programming &amp; Software Development</td>
+              <td>Software &amp; Application Development</td>
               <td>Intermediate</td>
-              <td>Software/web/mobile coursework &amp; projects (see Section H)</td>
+              <td>Software development coursework &amp; projects (see Evidence of Learning)</td>
               <td><span class="tag tag-mod">Minor&ndash;Moderate</span></td>
               <td>Apply secure coding checks, input validation &amp; safe secret handling</td>
             </tr>
             <tr data-gap="moderate">
               <td>Database &amp; Data Protection</td>
               <td>Intermediate</td>
-              <td>Database-driven system coursework &amp; projects</td>
+              <td>Database-backed system coursework &amp; projects</td>
               <td><span class="tag tag-mod">Minor&ndash;Moderate</span></td>
-              <td>Strengthen safe queries, access control &amp; data protection habits</td>
+              <td>Strengthen safe queries, access control &amp; data protection practices</td>
             </tr>
             <tr data-gap="moderate">
-              <td>Basic Networking &amp; Secure Communication</td>
+              <td>Networking &amp; Secure Communication</td>
               <td>Basic&ndash;Intermediate</td>
-              <td>Networking &amp; network security coursework / analysis</td>
+              <td>Networking &amp; CSA30203 network security coursework</td>
               <td><span class="tag tag-mod">Moderate</span></td>
               <td>Practice TLS/HTTPS concepts, API security &amp; network risk awareness</td>
             </tr>
             <tr data-gap="minor">
-              <td>Problem Solving &amp; Critical Thinking</td>
+              <td>Problem Solving &amp; Analytical Thinking</td>
               <td>Intermediate&ndash;Good</td>
-              <td>Debugging, system design &amp; technical analysis</td>
+              <td>Debugging, system design &amp; technical problem-solving</td>
               <td><span class="tag tag-min">Minor</span></td>
-              <td>Build structured threat modeling and security review habits</td>
+              <td>Adopt structured threat modeling and security review habits</td>
             </tr>
             <tr data-gap="minor">
-              <td>Teamwork &amp; Project Management</td>
+              <td>Teamwork &amp; Collaboration</td>
               <td>Good</td>
-              <td>Group software &amp; security coursework deliverables</td>
+              <td>Group software &amp; security project deliverables</td>
               <td><span class="tag tag-min">Minor</span></td>
-              <td>Include security checks and code review in team workflows</td>
+              <td>Include security checks and peer review in team workflows</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- f) My Personal Career Development Plan -->
-    <section id="f">
+    <!-- 3. Development Plan -->
+    <section id="development-plan">
       <div class="sec-head">
         <div>
-          <div class="sec-kicker">Section F</div>
-          <h2>My Personal Career Development Plan</h2>
+          <div class="sec-kicker">Section 03</div>
+          <h2>Personal Career Development Plan</h2>
         </div>
       </div>
+
       <div class="table-wrap">
         <table>
           <thead>
@@ -799,26 +773,26 @@
           <tbody>
             <tr>
               <td>Secure Coding &amp; API Security</td>
-              <td>Study secure coding guidelines (e.g., OWASP Top 10) and apply safe auth, input validation, and API protection in a practical project</td>
-              <td>Updated project code/repo &amp; security checklist notes</td>
+              <td>Study secure coding principles (such as OWASP Top 10) and apply safe auth, input validation, and API protection in a practical project</td>
+              <td>Updated code/repository &amp; security review notes</td>
               <td>2&ndash;3 months</td>
             </tr>
             <tr>
               <td>Network &amp; Data Security</td>
-              <td>Complete relevant security learning modules/courses and review TLS/HTTPS, data protection, and access control practices</td>
-              <td>Course certificate / structured study notes</td>
+              <td>Complete relevant security modules/courses and practice TLS/HTTPS, data protection, and access control concepts</td>
+              <td>Course certificate / structured study summary</td>
               <td>3 months</td>
             </tr>
             <tr>
-              <td>Security-Aware Portfolio</td>
-              <td>Document security controls applied in projects and publish clear technical explanations</td>
-              <td>Portfolio project case notes &amp; GitHub showcase</td>
+              <td>Security-Focused Portfolio</td>
+              <td>Document security controls implemented in projects and share clear technical write-ups</td>
+              <td>Project case notes &amp; portfolio showcase</td>
               <td>3&ndash;4 months</td>
             </tr>
             <tr>
-              <td>Professional Readiness</td>
-              <td>Review real job postings, join tech/security sessions, and keep LinkedIn and portfolio updated</td>
-              <td>Updated LinkedIn profile &amp; role comparison notes</td>
+              <td>Industry &amp; Career Readiness</td>
+              <td>Review real job descriptions, join tech/security sessions, and keep LinkedIn and portfolio current</td>
+              <td>Updated LinkedIn profile &amp; role notes</td>
               <td>4&ndash;6 months</td>
             </tr>
           </tbody>
@@ -826,78 +800,80 @@
       </div>
     </section>
 
-    <!-- g) Personal Reflection -->
-    <section id="g">
+    <!-- 4. Evidence of Learning (Supporting Evidence & References) -->
+    <section id="evidence-learning">
       <div class="sec-head">
         <div>
-          <div class="sec-kicker">Section G</div>
-          <h2>Personal Reflection</h2>
+          <div class="sec-kicker">Section 04</div>
+          <h2>Evidence of Learning &amp; References</h2>
         </div>
       </div>
-      <p>
-        Exploring the <strong>Secure Software Developer</strong> role showed me that security must be integrated into
-        application development from the start&mdash;protecting authentication, APIs, databases, and network traffic&mdash;rather
-        than treated as an afterthought. My view of <strong>network security</strong> also expanded from seeing it only
-        as standalone network defense to recognizing how connected software relies on safe data transfer and access
-        control across networks.
-      </p>
-      <p>
-        My background in software development, databases, system organization, problem-solving, and teamwork gives me a
-        strong starting point. The main gap to close is turning security concepts into consistent practice&mdash;especially
-        secure coding, API/auth protection, and secure network communication. My immediate commitment is to study core
-        application and network security practices (such as OWASP Top 10 and TLS/auth basics) and review a project
-        against them.
-      </p>
-    </section>
 
-    <!-- h) Supporting Evidence and References -->
-    <section id="h">
-      <div class="sec-head">
-        <div>
-          <div class="sec-kicker">Section H</div>
-          <h2>Supporting Evidence and References</h2>
-        </div>
-      </div>
       <div class="box-grid">
         <div class="box">
           <h3>Supporting Evidence</h3>
           <ul>
-            <li><strong>LinkedIn Profile:</strong> <em>[Add your LinkedIn profile URL]</em></li>
-            <li><strong>Certificates:</strong> <em>[Add completed course certificate link/image]</em></li>
-            <li><strong>Projects &amp; Coursework:</strong> <em>[Add project screenshot/repo/link]</em></li>
-            <li><strong>Job Posting / Industry Source:</strong> <em>[Add job ad or reference link]</em></li>
+            <li><strong>LinkedIn Profile:</strong> <em>[Insert your LinkedIn URL here]</em></li>
+            <li><strong>Certificates &amp; Training:</strong> <em>[Add certificate link/screenshot]</em></li>
+            <li><strong>Software &amp; Security Projects:</strong> <em>[Add project screenshot/repo/link]</em></li>
+            <li><strong>Job Posting / Industry Evidence:</strong> <em>[Add job ad or security source link]</em></li>
           </ul>
         </div>
         <div class="box">
           <h3>References</h3>
           <ul>
             <li>OWASP Foundation. (n.d.). <em>OWASP Top Ten</em>. https://owasp.org/www-project-top-ten/</li>
-            <li><em>[Add job advertisement, certification, or security article reference]</em></li>
+            <li><em>[Add job advertisement, certification, or article reference]</em></li>
           </ul>
         </div>
       </div>
+
       <div class="callout">
-        <strong>Tip for adding images:</strong> Upload PNG/JPG files into this repository and display them using
+        <strong>Tip for adding images:</strong> Upload PNG/JPG files to this repository and embed them using
         <code>&lt;img src="filename.png" alt="Evidence" style="max-width:100%;border-radius:10px;margin-top:8px;" /&gt;</code>.
       </div>
+    </section>
+
+    <!-- 5. Personal Reflection -->
+    <section id="personal-reflection">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Section 05</div>
+          <h2>Personal Reflection</h2>
+        </div>
+      </div>
+
+      <p>
+        Exploring the <strong>Secure Software Developer</strong> role showed me that security belongs at the center of
+        software engineering&mdash;protecting authentication, APIs, databases, and network traffic from the start&mdash;rather
+        than being added only at the end. My perspective on <strong>network security</strong> also broadened from viewing
+        it solely as standalone network defense to seeing how connected applications depend on safe data transmission
+        and access protection across networks.
+      </p>
+      <p>
+        My background in software development, databases, system structuring, problem-solving, and teamwork gives me a
+        practical foundation to build upon. My key competency gap is turning security awareness into consistent
+        hands-on practice&mdash;especially secure coding, API/auth protection, and secure network communication. The
+        first step I am committing to is studying core application and network security practices (such as OWASP Top 10
+        and TLS/auth fundamentals) and auditing a project against them.
+      </p>
     </section>
   </main>
 
   <footer>
     <div class="footer-inner">
       <div>
-        <strong>CSA30203 Special Topics in Computer Network Security</strong> &bull; Ainur Farisha Amni
+        <strong>FARISHA PORTFOLIO</strong> &bull; AINUR FARISHA AMNI BINTI MOHD KHAIRUL IZANI &bull; CSA30203
       </div>
       <div class="footer-links">
         <a href="#top">Back to Top</a>
-        <a href="#c">Selected Career</a>
-        <a href="#h">Evidence</a>
+        <a href="#career-exploration">Career Exploration</a>
+        <a href="#evidence-learning">Evidence of Learning</a>
       </div>
     </div>
   </footer>
 
   <script>
-    // Scroll progress bar
     const progressFill = document.getElementById('progressFill');
     window.addEventListener('scroll', () => {
       const h = document.documentElement;
@@ -905,7 +881,6 @@
       progressFill.style.width = `${Math.min(100, Math.max(0, scrolled * 100))}%`;
     });
 
-    // Career exploration tabs
     document.querySelectorAll('.tab-btn[data-tab]').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.tab-btn[data-tab]').forEach(b => b.classList.remove('active'));
@@ -915,7 +890,6 @@
       });
     });
 
-    // Accordion toggle
     document.querySelectorAll('.acc-trigger').forEach(trigger => {
       trigger.addEventListener('click', () => {
         const item = trigger.parentElement;
@@ -925,7 +899,6 @@
       });
     });
 
-    // Skills gap filter
     document.querySelectorAll('.tab-btn[data-filter]').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.tab-btn[data-filter]').forEach(b => b.classList.remove('active'));
@@ -934,6 +907,13 @@
         document.querySelectorAll('#skillsTable tbody tr').forEach(row => {
           row.style.display = (filter === 'all' || row.dataset.gap === filter) ? '' : 'none';
         });
+      });
+    });
+
+    document.querySelectorAll('.nav-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
       });
     });
   </script>
