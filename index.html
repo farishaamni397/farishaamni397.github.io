@@ -164,8 +164,35 @@
       background: rgba(6, 11, 22, 0.58);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 1.1rem 1.2rem;
+      padding: 1.15rem 1.25rem;
       margin-bottom: 1.25rem;
+    }
+
+    .about-flex {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+    }
+
+    .profile-img {
+      width: 112px;
+      height: 112px;
+      object-fit: cover;
+      object-position: 50% 85%;
+      border-radius: 16px;
+      border: 2px solid rgba(56, 189, 248, 0.45);
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 600px) {
+      .about-flex {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .profile-img {
+        width: 98px;
+        height: 98px;
+      }
     }
 
     .about-label {
@@ -700,19 +727,22 @@
       <div>
         <h1>AINUR FARISHA AMNI BINTI MOHD KHAIRUL IZANI</h1>
 
-        <div class="about-box">
-          <div class="about-label">About Me</div>
-          <p>
-            I am a <strong>Bachelor of Science Computer Software Development</strong> student at Universiti Sultan
-            Zainal Abidin (UniSZA) with an interest in software engineering, database-driven systems, system design,
-            and applying security principles in connected applications.
-          </p>
-          <p>
-            Through my coursework and projects, I have gained practical experience building applications, working with
-            databases, modeling systems, and collaborating in teams. My chosen career focus is becoming a
-            <strong>Secure Software Developer</strong> who builds reliable software while protecting data, APIs, and
-            network communications.
-          </p>
+        <div class="about-box about-flex">
+          <img src="profile.jpg" alt="AINUR FARISHA AMNI BINTI MOHD KHAIRUL IZANI" class="profile-img" />
+          <div>
+            <div class="about-label">About Me</div>
+            <p>
+              I am a <strong>Bachelor of Science Computer Software Development</strong> student at Universiti Sultan
+              Zainal Abidin (UniSZA) with an interest in software engineering, database-driven systems, system design,
+              and applying security principles in connected applications.
+            </p>
+            <p>
+              Through my coursework and projects, I have gained practical experience building applications, working with
+              databases, modeling systems, and collaborating in teams. My chosen career focus is becoming a
+              <strong>Secure Software Developer</strong> who builds reliable software while protecting data, APIs, and
+              network communications.
+            </p>
+          </div>
         </div>
 
         <div class="btn-row">
