@@ -125,13 +125,9 @@
 
     /* Reveal motion */
     .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal.visible {
       opacity: 1;
       transform: translateY(0);
+      transition: opacity 0.45s ease, transform 0.45s ease;
     }
 
     /* Hero + About Me */
@@ -361,9 +357,6 @@
       border-color: rgba(56, 189, 248, 0.38);
       box-shadow: 0 10px 24px rgba(2, 6, 23, 0.35);
     }
-
-    .box ul { padding-left: 1.1rem; color: #cbd5e1; font-size: 0.88rem; }
-    .box li { margin-bottom: 0.3rem; }
 
     .tab-bar {
       display: flex;
@@ -972,3 +965,385 @@
         <div class="tab-bar" style="margin-bottom:0;">
           <button class="tab-btn active" data-filter="all">All</button>
           <button class="tab-btn" data-filter="moderate">Moderate Gap</button>
+          <button class="tab-btn" data-filter="minor">Minor Gap</button>
+        </div>
+      </div>
+
+      <div class="skills-grid" id="skillsBars">
+        <div class="skill-panel">
+          <h3>Current Technical Skills</h3>
+
+          <div class="skill-row">
+            <div class="skill-meta">
+              <span>Software &amp; Application Development</span>
+              <span class="skill-pct">80%</span>
+            </div>
+            <div class="bar-bg"><div class="bar-fill" style="width:80%;" data-width="80%"></div></div>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-meta">
+              <span>Database &amp; Data Modeling</span>
+              <span class="skill-pct">78%</span>
+            </div>
+            <div class="bar-bg"><div class="bar-fill" style="width:78%;" data-width="78%"></div></div>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-meta">
+              <span>Networking &amp; Secure Communication</span>
+              <span class="skill-pct">68%</span>
+            </div>
+            <div class="bar-bg"><div class="bar-fill" style="width:68%;" data-width="68%"></div></div>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-meta">
+              <span>Secure Coding &amp; API Protection</span>
+              <span class="skill-pct">65%</span>
+            </div>
+            <div class="bar-bg"><div class="bar-fill" style="width:65%;" data-width="65%"></div></div>
+          </div>
+        </div>
+
+        <div class="skill-panel">
+          <h3>Soft Skills &amp; Gap Analysis</h3>
+          <ul class="soft-list">
+            <li><strong>Teamwork &amp; Coordination:</strong> Collaborating effectively in group software and security deliverables, managing tasks, and aligning milestones.</li>
+            <li><strong>Problem Solving &amp; Analytical Thinking:</strong> Breaking down system issues, debugging logic, and evaluating technical trade-offs.</li>
+          </ul>
+          <div class="gap-box">
+            <strong>Industry Gap:</strong> While my application development, database, and teamwork skills provide a solid base, industry standards for a <strong>Secure Software Developer</strong> require stronger, consistent hands-on habits in secure coding guidelines (such as OWASP Top 10), API/auth protection, and secure network communication.
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="skillsTable">
+          <thead>
+            <tr>
+              <th>Career Requirement</th>
+              <th>Current Capability</th>
+              <th>Evidence</th>
+              <th>Gap</th>
+              <th>Improvement Needed</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-gap="moderate">
+              <td>Software &amp; Application Development</td>
+              <td>Intermediate</td>
+              <td>Software development coursework &amp; projects (see Evidence of Learning)</td>
+              <td><span class="tag tag-mod">Minor&ndash;Moderate</span></td>
+              <td>Apply secure coding checks, input validation &amp; safe secret handling</td>
+            </tr>
+            <tr data-gap="moderate">
+              <td>Database &amp; Data Protection</td>
+              <td>Intermediate</td>
+              <td>Database-backed system coursework &amp; projects</td>
+              <td><span class="tag tag-mod">Minor&ndash;Moderate</span></td>
+              <td>Strengthen safe queries, access control &amp; data protection practices</td>
+            </tr>
+            <tr data-gap="moderate">
+              <td>Networking &amp; Secure Communication</td>
+              <td>Basic&ndash;Intermediate</td>
+              <td>Networking &amp; CSA30203 network security coursework</td>
+              <td><span class="tag tag-mod">Moderate</span></td>
+              <td>Practice TLS/HTTPS concepts, API security &amp; network risk awareness</td>
+            </tr>
+            <tr data-gap="minor">
+              <td>Problem Solving &amp; Analytical Thinking</td>
+              <td>Intermediate&ndash;Good</td>
+              <td>Debugging, system design &amp; technical problem-solving</td>
+              <td><span class="tag tag-min">Minor</span></td>
+              <td>Adopt structured threat modeling and security review habits</td>
+            </tr>
+            <tr data-gap="minor">
+              <td>Teamwork &amp; Collaboration</td>
+              <td>Good</td>
+              <td>Group software &amp; security project deliverables</td>
+              <td><span class="tag tag-min">Minor</span></td>
+              <td>Include security checks and peer review in team workflows</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. Development Plan -->
+    <section id="development-plan" class="reveal">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Section 03</div>
+          <h2>Career Development Plan</h2>
+        </div>
+      </div>
+
+      <div class="timeline-card">
+        <div class="timeline-list">
+          <div class="milestone">
+            <div class="milestone-horizon">Short-Term: Next 6 Months</div>
+            <div class="milestone-title">Secure Coding, Network Basics &amp; Practical Application</div>
+            <p>
+              Study core secure coding guidelines (such as OWASP Top 10), practice safe authentication, input validation,
+              and API protection in projects, and strengthen understanding of TLS/HTTPS and data protection.
+              <em>Expected Evidence:</em> Updated code/repository, security review notes, and learning certificates.
+            </p>
+          </div>
+
+          <div class="milestone">
+            <div class="milestone-horizon">Mid-Term: 1&ndash;2 Years</div>
+            <div class="milestone-title">Junior Software / Secure Developer &amp; Foundational Credentials</div>
+            <p>
+              Gain hands-on industry or junior developer experience building reliable, security-aware applications,
+              while working toward foundational security knowledge or certifications aligned with secure software
+              engineering. <em>Expected Evidence:</em> Practical project portfolio, role experience, and relevant credentials.
+            </p>
+          </div>
+
+          <div class="milestone">
+            <div class="milestone-horizon">Long-Term: 3&ndash;5 Years</div>
+            <div class="milestone-title">Specialization in Application &amp; Network-Aware Security</div>
+            <p>
+              Grow into a senior secure software developer or application security specialist role, helping teams design
+              resilient cloud/API architectures, threat-aware workflows, and strong data protection practices.
+              <em>Expected Evidence:</em> Security-hardened systems, architecture reviews, and career progression.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Evidence of Learning (3 Partitions) -->
+    <section id="evidence-learning" class="reveal">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Section 04</div>
+          <h2>Evidence of Learning</h2>
+        </div>
+      </div>
+
+      <!-- Partition 1: Projects Completed -->
+      <div class="acc-item open">
+        <button class="acc-trigger" type="button">
+          <span>1. Projects Completed (System Snapshots)</span>
+          <span class="plus">&minus;</span>
+        </button>
+        <div class="acc-body">
+          <div class="box-grid">
+            <div class="partition-box">
+              <h3>System 1</h3>
+              <img src="system1.png" alt="System 1 Screenshot" class="system-img" />
+              <p style="margin-bottom:0;font-size:0.86rem;color:#cbd5e1;">
+                <em>[Add brief caption/description for System 1]</em>
+              </p>
+            </div>
+
+            <div class="partition-box">
+              <h3>System 2</h3>
+              <img src="system2.png" alt="System 2 Screenshot" class="system-img" />
+              <p style="margin-bottom:0;font-size:0.86rem;color:#cbd5e1;">
+                <em>[Add brief caption/description for System 2]</em>
+              </p>
+            </div>
+
+            <div class="partition-box">
+              <h3>System 3</h3>
+              <img src="system3.png" alt="System 3 Screenshot" class="system-img" />
+              <p style="margin-bottom:0;font-size:0.86rem;color:#cbd5e1;">
+                <em>[Add brief caption/description for System 3]</em>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Partition 2: Workshops & Certifications -->
+      <div class="acc-item open">
+        <button class="acc-trigger" type="button">
+          <span>2. Workshops &amp; Certifications (8 PDF Certificates)</span>
+          <span class="plus">&minus;</span>
+        </button>
+        <div class="acc-body">
+          <p style="font-size:0.9rem;color:#cbd5e1;margin-bottom:0.5rem;">
+            Click any certificate below to view or download the PDF file directly:
+          </p>
+          <div class="cert-links-grid">
+            <a class="cert-link-item" href="Certificate_AINUR_FARISHA_AMNI.pdf" target="_blank" rel="noopener">
+              <span>Certificate_AINUR_FARISHA_AMNI.pdf</span>
+              <span class="cert-badge">PDF &rarr;</span>
+            </a>
+            <a class="cert-link-item" href="Coursera%204CUYQFMW3WWX.pdf" target="_blank" rel="noopener">
+              <span>Coursera 4CUYQFMW3WWX.pdf</span>
+              <span class="cert-badge">PDF &rarr;</span>
+            </a>
+            <a class="cert-link-item" href="Coursera%207QJZRMJYC57U.pdf" target="_blank" rel="noopener">
+              <span>Coursera 7QJZRMJYC57U.pdf</span>
+              <span class="cert-badge">PDF &rarr;</span>
+            </a>
+            <a class="cert-link-item" href="Coursera%20JY63H123788P.pdf" target="_blank" rel="noopener">
+              <span>Coursera JY63H123788P.pdf</span>
+              <span class="cert-badge">PDF &rarr;</span>
+            </a>
+            <a class="cert-link-item" href="Coursera%20NVL20JDCFYKY.pdf" target="_blank" rel="noopener">
+              <span>Coursera NVL20JDCFYKY.pdf</span>
+              <span class="cert-badge">PDF &rarr;</span>
+            </a>
+            <a class="cert-link-item" href="Coursera%20RZEM0Q9FS015.pdf" target="_blank" rel="noopener">
+              <span>Coursera RZEM0Q9FS015.pdf</span>
+              <span class="cert-badge">PDF &rarr;</span>
+            </a>
+            <a class="cert-link-item" href="AI-EnabledApplicationsforCustomerService_Badge20261128-20-aa22ht.pdf" target="_blank" rel="noopener">
+              <span>AI-EnabledApplicationsforCustomerService_Badge20261128-20-aa22ht.pdf</span>
+              <span class="cert-badge">PDF &rarr;</span>
+            </a>
+            <a class="cert-link-item" href="AIFundamentalsLanguageandVisioninAI_Badge20261127-20-61yi5l.pdf" target="_blank" rel="noopener">
+              <span>AIFundamentalsLanguageandVisioninAI_Badge20261127-20-61yi5l.pdf</span>
+              <span class="cert-badge">PDF &rarr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Partition 3: LinkedIn Profile -->
+      <div class="acc-item open">
+        <button class="acc-trigger" type="button">
+          <span>3. LinkedIn Profile</span>
+          <span class="plus">&minus;</span>
+        </button>
+        <div class="acc-body">
+          <div class="linkedin-card">
+            <div>
+              <h3 style="margin-bottom:0.2rem;">AINUR FARISHA AMNI BINTI MOHD KHAIRUL IZANI</h3>
+              <p style="margin-bottom:0;font-size:0.88rem;color:#cbd5e1;">
+                <em>[Replace <code>#</code> in <code>href="#"</code> with your full LinkedIn profile URL]</em>
+              </p>
+            </div>
+            <a class="btn btn-primary" id="linkedinLink" href="#" target="_blank" rel="noopener">
+              Open LinkedIn Profile &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Personal Reflection -->
+    <section id="personal-reflection" class="reveal">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Section 05</div>
+          <h2>Personal Reflection</h2>
+        </div>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-item">
+          <div class="qa-q">What did exploring the Secure Software Developer career teach me about my career direction?</div>
+          <p class="qa-a">
+            It showed me that security belongs at the center of software development&mdash;protecting authentication, APIs,
+            databases, and application logic from the start rather than treating security as an afterthought. It gives
+            me a clear direction that fits my software development background while growing into a specialized area.
+          </p>
+        </div>
+
+        <div class="qa-item">
+          <div class="qa-q">How has my understanding of network security changed through this exploration?</div>
+          <p class="qa-a">
+            My understanding expanded from viewing network security mainly as standalone network/infrastructure defense to
+            seeing how connected software depends on safe data transmission, API protection, and access control across
+            networks.
+          </p>
+        </div>
+
+        <div class="qa-item">
+          <div class="qa-q">How do my existing strengths support this career pathway?</div>
+          <p class="qa-a">
+            My experience in software development, database-backed systems, structured problem-solving, and teamwork
+            gives me a practical foundation for writing maintainable code and collaborating with teammates on features
+            and fixes.
+          </p>
+        </div>
+
+        <div class="qa-item">
+          <div class="qa-q">What are my most important competency gaps and growth areas?</div>
+          <p class="qa-a">
+            My main gap is turning security principles into consistent hands-on habits&mdash;especially applying secure
+            coding checklists, protecting APIs and authentication, and strengthening network communication security.
+          </p>
+        </div>
+
+        <div class="qa-item">
+          <div class="qa-q">What is the first concrete action I am committed to taking next?</div>
+          <p class="qa-a">
+            I am committed to studying core secure coding and network security fundamentals (such as OWASP Top 10 and
+            TLS/authentication practices) and auditing a project to identify and improve potential vulnerabilities.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong>FARISHA PORTFOLIO</strong> &bull; AINUR FARISHA AMNI BINTI MOHD KHAIRUL IZANI &bull; CSA30203
+      </div>
+      <div class="footer-links">
+        <a href="#top">Back to Top</a>
+        <a href="#career-exploration">Career Exploration</a>
+        <a href="#evidence-learning">Evidence of Learning</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll progress bar
+    const progressFill = document.getElementById('progressFill');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const scrolled = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+      progressFill.style.width = `${Math.min(100, Math.max(0, scrolled * 100))}%`;
+    });
+
+    // Career exploration tabs
+    document.querySelectorAll('.tab-btn[data-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn[data-tab]').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Accordion
+    document.querySelectorAll('.acc-trigger').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.parentElement;
+        item.classList.toggle('open');
+        const plus = trigger.querySelector('.plus');
+        plus.textContent = item.classList.contains('open') ? '\u2212' : '+';
+      });
+    });
+
+    // Skills table filter
+    document.querySelectorAll('.tab-btn[data-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn[data-filter]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('#skillsTable tbody tr').forEach(row => {
+          row.style.display = (filter === 'all' || row.dataset.gap === filter) ? '' : 'none';
+        });
+      });
+    });
+
+    // Active nav pill
+    document.querySelectorAll('.nav-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
