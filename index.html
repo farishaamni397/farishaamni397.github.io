@@ -139,7 +139,7 @@
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 2rem;
-      margin-bottom: 1.4rem;
+      margin-bottom: 1.5rem;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
     }
 
@@ -161,7 +161,6 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 1.15rem 1.25rem;
-      margin-bottom: 1.25rem;
     }
 
     .about-flex {
@@ -208,8 +207,6 @@
 
     .about-box p:last-child { margin-bottom: 0; }
 
-    .btn-row { display: flex; flex-wrap: wrap; gap: 0.65rem; }
-
     .btn {
       display: inline-flex;
       align-items: center;
@@ -227,13 +224,6 @@
     .btn:active { transform: scale(0.97); }
     .btn-primary { background: var(--accent); color: #05111f; }
     .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
-
-    .btn-ghost {
-      background: var(--surface-2);
-      color: var(--text);
-      border-color: var(--border);
-    }
-    .btn-ghost:hover { background: var(--surface-3); transform: translateY(-1px); }
 
     .hero-card {
       background: rgba(6, 11, 22, 0.65);
@@ -269,42 +259,6 @@
 
     .spec-label { font-size: 0.74rem; color: var(--muted); }
     .spec-val { font-size: 0.9rem; font-weight: 600; color: var(--text); }
-
-    /* Navigation Pill Bar */
-    .nav-pills-wrap {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 0.85rem 1rem;
-      margin-bottom: 1.6rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.55rem;
-      align-items: center;
-    }
-
-    .nav-pill {
-      display: inline-flex;
-      align-items: center;
-      text-decoration: none;
-      background: var(--surface-2);
-      color: #cbd5e1;
-      border: 1px solid var(--border);
-      padding: 0.52rem 0.95rem;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      transition: transform 0.18s ease, background 0.2s ease, color 0.2s ease;
-      cursor: pointer;
-    }
-
-    .nav-pill:hover,
-    .nav-pill.active {
-      background: #2563eb;
-      color: #ffffff;
-      border-color: #3b82f6;
-      transform: translateY(-1px);
-    }
 
     /* Sections */
     section {
@@ -342,20 +296,6 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 0.95rem;
-    }
-
-    .box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1rem;
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-    }
-
-    .box:hover {
-      transform: translateY(-3px);
-      border-color: rgba(56, 189, 248, 0.38);
-      box-shadow: 0 10px 24px rgba(2, 6, 23, 0.35);
     }
 
     .tab-bar {
@@ -798,12 +738,6 @@
             </p>
           </div>
         </div>
-
-        <div class="btn-row">
-          <a class="btn btn-primary" href="#career-exploration">Explore Career Path</a>
-          <a class="btn btn-ghost" href="#skills-assessment">Skills &amp; Gaps</a>
-          <a class="btn btn-ghost" href="#evidence-learning">Evidence of Learning</a>
-        </div>
       </div>
 
       <aside class="hero-card">
@@ -821,15 +755,6 @@
           <div class="spec-val">CSA30203 &bull; UniSZA</div>
         </div>
       </aside>
-    </div>
-
-    <!-- Navigation Pills -->
-    <div class="nav-pills-wrap reveal" aria-label="Portfolio Sections">
-      <a class="nav-pill active" href="#career-exploration">Career Exploration</a>
-      <a class="nav-pill" href="#skills-assessment">Skills Assessment</a>
-      <a class="nav-pill" href="#development-plan">Development Plan</a>
-      <a class="nav-pill" href="#evidence-learning">Evidence of Learning</a>
-      <a class="nav-pill" href="#personal-reflection">Personal Reflection</a>
     </div>
 
     <!-- 1. Career Exploration -->
@@ -1212,7 +1137,7 @@
           <span class="plus">&minus;</span>
         </button>
         <div class="acc-body">
-         <div class="linkedin-card">
+          <div class="linkedin-card">
             <div>
               <h3 style="margin-bottom:0.2rem;">AINUR FARISHA AMNI BINTI MOHD KHAIRUL IZANI</h3>
               <p style="margin-bottom:0;font-size:0.88rem;color:#cbd5e1;">
@@ -1334,14 +1259,6 @@
         document.querySelectorAll('#skillsTable tbody tr').forEach(row => {
           row.style.display = (filter === 'all' || row.dataset.gap === filter) ? '' : 'none';
         });
-      });
-    });
-
-    // Active nav pill
-    document.querySelectorAll('.nav-pill').forEach(pill => {
-      pill.addEventListener('click', () => {
-        document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('active'));
-        pill.classList.add('active');
       });
     });
   </script>
